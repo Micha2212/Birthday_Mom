@@ -1,0 +1,903 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comfortaa', sans-serif;
+    background: #fff3f3;
+    color: #76545b;
+}
+
+/* =================================
+   ГЛАВНЫЙ ЭКРАН
+================================= */
+
+.welcome-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background:
+        linear-gradient(rgba(255, 238, 239, 0.12),
+                        rgba(255, 238, 239, 0.12)),
+        url("images/background.webp");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 650px;
+
+    text-align: center;
+    padding: 45px 30px;
+
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(5px);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 30px;
+
+    box-shadow: 0 10px 40px rgba(170, 100, 110, 0.10);
+
+    position: relative;
+    z-index: 2;
+}
+
+.decorative-heart {
+    font-size: 45px;
+    color: #d98b9c;
+    margin-bottom: 15px;
+}
+
+.welcome-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 58px);
+    color: #b86f83;
+    margin-bottom: 25px;
+}
+
+.welcome-content p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #815d65;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    background: linear-gradient(135deg, #e9a7b5, #d8879b);
+    color: white;
+
+    border: none;
+    padding: 17px 30px;
+    border-radius: 50px;
+
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 20px rgba(194, 113, 132, 0.25);
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(194, 113, 132, 0.35);
+}
+
+.main-button span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+/* =================================
+   СЕРДЕЧКИ И ЦВЕТЫ
+================================= */
+
+.floating-heart {
+    position: absolute;
+    color: #e85d75;
+    z-index: 1;
+
+    animation: heartFloat 4s ease-in-out infinite;
+
+    text-shadow: 0 3px 12px rgba(220, 70, 100, 0.2);
+}
+
+.heart-one {
+    top: 13%;
+    left: 13%;
+    font-size: 38px;
+}
+
+.heart-two {
+    top: 20%;
+    right: 16%;
+    font-size: 25px;
+    animation-delay: 1s;
+}
+
+.heart-three {
+    bottom: 20%;
+    left: 20%;
+    font-size: 24px;
+    animation-delay: 2s;
+}
+
+.heart-four {
+    bottom: 17%;
+    right: 13%;
+    font-size: 42px;
+    animation-delay: 0.5s;
+}
+
+.flower-bouquet {
+    position: absolute;
+    z-index: 1;
+
+    font-size: 85px;
+    opacity: 0.85;
+
+    filter: drop-shadow(0 5px 12px rgba(180, 90, 110, 0.15));
+}
+
+.bouquet-left {
+    bottom: 2%;
+    left: 2%;
+    transform: rotate(-12deg);
+}
+
+.bouquet-right {
+    bottom: 2%;
+    right: 2%;
+    transform: rotate(12deg);
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+/* =================================
+   ФОТОАЛЬБОМ
+================================= */
+
+.album-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 55px 25px;
+
+    background:
+        radial-gradient(circle at 10% 10%, #ffe1e5 0, transparent 30%),
+        radial-gradient(circle at 90% 90%, #f9dce1 0, transparent 30%),
+        #fff5f3;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ЗАГОЛОВОК АЛЬБОМА */
+
+.album-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.small-heading {
+    color: #c58b98;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.album-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 43px);
+    color: #b87988;
+    font-weight: 500;
+}
+
+.heading-line {
+    width: 65px;
+    height: 2px;
+    background: #e6b0ba;
+    margin: 18px auto 0;
+}
+
+/* =================================
+   КАРТОЧКА ФОТОГРАФИИ
+================================= */
+
+.photo-card {
+    position: relative;
+
+    max-width: 1100px;
+    min-height: 540px;
+
+    margin: 0 auto;
+    padding: 35px 55px;
+
+    display: flex;
+    align-items: center;
+    gap: 45px;
+
+    background: rgba(255, 255, 255, 0.88);
+
+    border: 1px solid #f4dce0;
+    border-radius: 24px;
+
+    box-shadow: 0 15px 45px rgba(177, 115, 127, 0.12);
+
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+/* ФОТОГРАФИЯ */
+
+.photo-area {
+    width: 58%;
+    flex-shrink: 0;
+
+    padding: 12px;
+
+    background: white;
+
+    border: 1px solid #f0dadd;
+    border-radius: 8px;
+
+    box-shadow: 0 5px 18px rgba(150, 100, 110, 0.15);
+
+    transform: rotate(-1deg);
+}
+
+.photo-area img {
+    width: 100%;
+    height: 480px;
+
+    display: block;
+
+    object-fit: contain;
+    background: #f9f0ef;
+
+    border-radius: 4px;
+}
+
+/* ТЕКСТ РЯДОМ С ФОТО */
+
+.photo-text {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+}
+
+.photo-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c99ba4;
+}
+
+.photo-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(23px, 3vw, 34px);
+
+    color: #b87988;
+    font-weight: 500;
+
+    margin-top: 20px;
+}
+
+.photo-age {
+    font-size: 14px;
+    color: #d69aa7;
+    margin-top: 10px;
+}
+
+.text-decoration {
+    font-size: 28px;
+    color: #e5aeb8;
+    margin: 20px 0;
+}
+
+.photo-description {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #856d72;
+}
+
+/* =================================
+   СТРЕЛКИ ПЕРЕЛИСТЫВАНИЯ
+================================= */
+
+.arrow {
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: #f9e3e7;
+    color: #b87988;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: 0.3s;
+    z-index: 2;
+}
+
+.arrow:hover {
+    background: #e7a7b5;
+    color: white;
+}
+
+.arrow-left {
+    left: -21px;
+}
+
+.arrow-right {
+    right: -21px;
+}
+
+/* =================================
+   НИЖНЯЯ ЧАСТЬ АЛЬБОМА
+================================= */
+
+.album-footer {
+    max-width: 600px;
+
+    margin: 30px auto 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    color: #c28d98;
+    font-size: 11px;
+}
+
+.progress-track {
+    flex: 1;
+
+    height: 4px;
+
+    background: #f0dce0;
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 16.66%;
+    height: 100%;
+
+    background: #d98b9c;
+    border-radius: 10px;
+
+    transition: width 0.3s;
+}
+
+/* =================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+================================= */
+
+@media (max-width: 600px) {
+
+    /* ГЛАВНЫЙ ЭКРАН */
+
+    .welcome-screen {
+        padding: 16px;
+    }
+
+    .welcome-content {
+        padding: 35px 20px;
+        border-radius: 25px;
+    }
+
+    .welcome-content p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* СЕРДЕЧКИ */
+
+    .heart-one {
+        top: 8%;
+        left: 7%;
+        font-size: 27px;
+    }
+
+    .heart-two {
+        top: 10%;
+        right: 8%;
+        font-size: 21px;
+    }
+
+    .heart-three {
+        bottom: 12%;
+        left: 8%;
+        font-size: 20px;
+    }
+
+    .heart-four {
+        bottom: 12%;
+        right: 8%;
+        font-size: 30px;
+    }
+
+    .flower-bouquet {
+        font-size: 48px;
+    }
+
+    /* ФОТОАЛЬБОМ */
+
+    .album-screen {
+        padding: 35px 22px;
+    }
+
+    .album-heading {
+        margin-bottom: 28px;
+    }
+
+    .photo-card {
+        min-height: 0;
+
+        padding: 18px 22px;
+
+        gap: 14px;
+        border-radius: 18px;
+    }
+
+    /* ФОТО */
+
+    .photo-area {
+        width: 48%;
+        flex-shrink: 0;
+        padding: 5px;
+    }
+
+    .photo-area img {
+        height: 260px;
+        object-fit: contain;
+    }
+
+    /* ТЕКСТ */
+
+    .photo-text {
+        min-width: 0;
+    }
+
+    .photo-text h3 {
+        font-size: 20px;
+        margin-top: 12px;
+    }
+
+    .photo-age {
+        font-size: 11px;
+    }
+
+    .photo-description {
+        font-size: 10px;
+        line-height: 1.65;
+    }
+
+    .photo-number {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .text-decoration {
+        margin: 10px 0;
+        font-size: 20px;
+    }
+
+    /* СТРЕЛКИ */
+
+    .arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+
+    .arrow-left {
+        left: -13px;
+    }
+
+    .arrow-right {
+        right: -13px;
+    }
+
+    /* НИЖНЯЯ ЧАСТЬ */
+
+    .album-footer {
+        font-size: 9px;
+        gap: 10px;
+    }
+}
+
+/* =================================
+   ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ
+================================= */
+
+@media (max-width: 360px) {
+
+    .photo-card {
+        padding: 14px 18px;
+        gap: 10px;
+    }
+
+    .photo-area img {
+        height: 185px;
+    }
+
+    .photo-text h3 {
+        font-size: 17px;
+    }
+
+    .photo-description {
+        font-size: 9px;
+    }
+}
+
+/* =========================================
+   ДОПОЛНИТЕЛЬНОЕ УКРАШЕНИЕ ГЛАВНОЙ СТРАНИЦЫ
+========================================= */
+
+/* Более выразительное свечение карточки */
+
+.welcome-content {
+    background: rgba(255, 255, 255, 0.43);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 15px 50px rgba(190, 110, 130, 0.13),
+        0 0 35px rgba(255, 190, 200, 0.18);
+}
+
+/* Украшаем сердечки */
+
+.floating-heart {
+    filter: drop-shadow(0 5px 8px rgba(220, 70, 100, 0.2));
+    animation: heartFloat 4s ease-in-out infinite;
+}
+
+.heart-one {
+    color: #e85d75;
+}
+
+.heart-two {
+    color: #f08da0;
+}
+
+.heart-three {
+    color: #d94f70;
+}
+
+.heart-four {
+    color: #ec8296;
+}
+
+/* Цветочные композиции */
+
+.flower-bouquet {
+    font-size: 105px;
+    opacity: 0.95;
+
+    filter: drop-shadow(0 8px 15px rgba(180, 90, 110, 0.16));
+
+    animation: flowerFloat 6s ease-in-out infinite;
+}
+
+.bouquet-left {
+    transform: rotate(-12deg);
+}
+
+.bouquet-right {
+    transform: rotate(12deg);
+    animation-delay: 2s;
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+/* Маленькие декоративные искорки */
+
+.welcome-screen::before {
+    content: "✦       ✧             ✦";
+    position: absolute;
+    top: 13%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #e5b3a0;
+    font-size: 25px;
+    letter-spacing: 35px;
+    opacity: 0.7;
+
+    pointer-events: none;
+}
+
+.welcome-screen::after {
+    content: "✧          ✦       ✧";
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #e5b3a0;
+    font-size: 21px;
+    letter-spacing: 25px;
+    opacity: 0.7;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   УКРАШЕНИЕ СТРАНИЦЫ ФОТОАЛЬБОМА
+========================================= */
+
+.album-screen {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 5% 15%,
+            rgba(255, 205, 215, 0.65), transparent 35%),
+
+        radial-gradient(ellipse at 95% 85%,
+            rgba(255, 215, 220, 0.65), transparent 35%),
+
+        radial-gradient(ellipse at 50% 50%,
+            rgba(255, 255, 255, 0.9), transparent 75%),
+
+        #fff4f3;
+}
+
+/* Цветы в верхних углах */
+
+.album-screen::before {
+    content: "🌸";
+    position: absolute;
+
+    top: 20px;
+    left: 25px;
+
+    font-size: 75px;
+    opacity: 0.35;
+
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+/* Цветы в нижнем углу */
+
+.album-screen::after {
+    content: "🌷";
+    position: absolute;
+
+    bottom: 15px;
+    right: 25px;
+
+    font-size: 85px;
+    opacity: 0.35;
+
+    transform: rotate(18deg);
+    pointer-events: none;
+}
+
+/* Содержание располагаем поверх украшений */
+
+.album-heading,
+.photo-card,
+.album-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Украшаем заголовок */
+
+.album-heading h2 {
+    text-shadow: 0 3px 12px rgba(190, 120, 140, 0.12);
+}
+
+.heading-line {
+    width: 90px;
+    height: 2px;
+    border-radius: 10px;
+}
+
+/* Делаем карточку более изящной */
+
+.photo-card {
+    background: rgba(255, 255, 255, 0.92);
+
+    border: 1px solid rgba(232, 190, 199, 0.65);
+
+    box-shadow:
+        0 18px 50px rgba(177, 115, 127, 0.13),
+        0 0 25px rgba(255, 210, 220, 0.18);
+}
+
+/* Более красивая рамка фотографии */
+
+.photo-area {
+    background: #fffdfd;
+    border: 2px solid #f4e3e5;
+
+    box-shadow:
+        0 8px 22px rgba(150, 100, 110, 0.15),
+        0 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Украшаем стрелки */
+
+.arrow {
+    box-shadow: 0 4px 12px rgba(190, 120, 140, 0.12);
+}
+
+.arrow:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+/* Украшаем индикатор страниц */
+
+.progress-track {
+    background: #f5e2e5;
+}
+
+.progress-bar {
+    box-shadow: 0 0 8px rgba(217, 139, 156, 0.35);
+}
+
+/* =========================================
+   МОБИЛЬНЫЕ УКРАШЕНИЯ
+========================================= */
+
+@media (max-width: 600px) {
+
+    .flower-bouquet {
+        font-size: 55px;
+    }
+
+    .album-screen::before {
+        top: 8px;
+        left: 5px;
+        font-size: 42px;
+    }
+
+    .album-screen::after {
+        bottom: 5px;
+        right: 5px;
+        font-size: 48px;
+    }
+
+    .welcome-screen::before {
+        top: 5%;
+        font-size: 18px;
+        letter-spacing: 15px;
+    }
+
+    .welcome-screen::after {
+        bottom: 5%;
+        font-size: 16px;
+        letter-spacing: 15px;
+    }
+}
+
+
+/* =========================================
+   ФИНАЛЬНАЯ СТРАНИЦА С ПОЗДРАВЛЕНИЕМ
+========================================= */
+
+.final-page {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 65px 55px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(232, 190, 199, 0.65);
+    border-radius: 30px;
+    box-shadow: 0 18px 50px rgba(177, 115, 127, 0.13),
+                0 0 35px rgba(255, 210, 220, 0.2);
+    animation: finalAppear 1s ease;
+}
+
+@keyframes finalAppear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.final-decoration {
+    font-size: 55px;
+    color: #e5aeb8;
+    margin-bottom: 15px;
+}
+
+.final-small-heading {
+    color: #c58b98;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.final-page h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 500;
+    color: #b87988;
+    margin-bottom: 20px;
+}
+
+.final-line {
+    width: 90px;
+    height: 2px;
+    background: #e6b0ba;
+    border-radius: 10px;
+    margin: 0 auto 30px;
+}
+
+.final-message {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #856d72;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.final-heart {
+    color: #e58b9e;
+    font-size: 35px;
+    margin: 25px 0;
+    animation: heartFloat 3s ease-in-out infinite;
+}
+
+.final-button { margin-top: 15px; }
+
+@media (max-width: 600px) {
+    .final-page {
+        margin: 15px auto;
+        padding: 40px 22px;
+        border-radius: 22px;
+    }
+    .final-decoration { font-size: 42px; }
+    .final-small-heading { font-size: 10px; letter-spacing: 2px; }
+    .final-message { font-size: 13px; line-height: 1.9; }
+    .final-button { padding: 15px 20px; font-size: 12px; }
+}

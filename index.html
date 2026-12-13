@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>С днём рождения, мама!</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <section class="welcome-screen" id="welcome">
+
+        <div class="floating-heart heart-one">♥</div>
+        <div class="floating-heart heart-two">♥</div>
+        <div class="floating-heart heart-three">♥</div>
+        <div class="floating-heart heart-four">♥</div>
+
+        <div class="flower-bouquet bouquet-left">💐</div>
+        <div class="flower-bouquet bouquet-right">🌸</div>
+
+        <div class="welcome-content">
+
+            <div class="decorative-heart">♡</div>
+
+            <h1>Привет, мама!</h1>
+
+            <p>
+                Сегодня у тебя день рождения!
+                Поздравление тебя ждёт в конце,
+                а сейчас давай вспомним,
+                какой ты была раньше.
+            </p>
+
+            <button class="main-button" onclick="openAlbum()">
+                Открыть фотоальбом
+                <span>♡</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ФОТОАЛЬБОМ -->
+
+    <section class="album-screen hidden" id="album">
+
+        <div class="album-heading" id="albumHeading">
+
+            <h2>Мгновения жизни</h2>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+
+        <!-- КАРТОЧКА ФОТОГРАФИИ -->
+
+        <div class="photo-card" id="photoCard">
+
+            <button class="arrow arrow-left" onclick="previousPhoto()">
+                &#10094;
+            </button>
+
+            <div class="photo-area">
+
+                <img
+                    id="photo"
+                    src="images/age5.jpg"
+                    alt="Фотография мамы"
+                >
+
+            </div>
+
+
+            <div class="photo-text">
+
+                <span class="photo-number" id="photoNumber">
+                    01 / 10
+                </span>
+
+                <h3 id="photoTitle">Маленькая мама</h3>
+
+                <p class="photo-age" id="photoAge">
+                    5 лет
+                </p>
+
+                <div class="text-decoration">♡</div>
+
+                <p class="photo-description" id="photoDescription">
+                    Когда-то всё только начиналось...
+                    Маленькая девочка, впереди у которой
+                    целая жизнь, полная удивительных событий.
+                </p>
+
+            </div>
+
+
+            <button class="arrow arrow-right" onclick="nextPhoto()">
+                &#10095;
+            </button>
+
+        </div>
+
+
+        <!-- НИЖНЯЯ ЧАСТЬ АЛЬБОМА -->
+
+        <div class="album-footer" id="albumFooter">
+
+            <p id="photoCounter">1 из 10</p>
+
+            <div class="progress-track">
+
+                <div class="progress-bar" id="progressBar"></div>
+
+            </div>
+
+            <p>С любовью ♡</p>
+
+        </div>
+
+
+        <!-- ФИНАЛЬНАЯ СТРАНИЦА -->
+
+        <div class="final-page hidden" id="finalPage">
+
+            <div class="final-decoration">♡</div>
+
+            <p class="final-small-heading">
+                Самое главное напоследок
+            </p>
+
+            <h2>С днём рождения, мама!</h2>
+
+            <div class="final-line"></div>
+
+            <p class="final-message">
+                Мамочка, спасибо тебе за всё, что ты для меня делаешь.
+                Спасибо за твою заботу, поддержку, терпение и любовь.
+                Я очень рад, что именно ты моя мама.
+                Желаю тебе огромного счастья, крепкого здоровья,
+                побольше радостных моментов и исполнения самых заветных желаний.
+                Пусть каждый день приносит тебе улыбки!
+                Я тебя очень сильно люблю! ❤️
+            </p>
+
+            <div class="final-heart">♥</div>
+
+            <button
+                class="main-button final-button"
+                onclick="returnToLastPhoto()"
+            >
+                Вернуться к фотографиям ♡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
